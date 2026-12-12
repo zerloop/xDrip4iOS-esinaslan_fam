@@ -11,8 +11,8 @@ on:
     - cron: '0 8 * * 3' # 08:00 UTC every Wednesday
 
 env:
-  UPSTREAM_REPO: JohanDegraeve/xdripswift
-  UPSTREAM_BRANCH: master
+  UPSTREAM_REPO: zerloop/xDrip4iOS
+  UPSTREAM_BRANCH: ${{ github.ref_name }}
   LABEL: upstream-sync
 
 permissions:
