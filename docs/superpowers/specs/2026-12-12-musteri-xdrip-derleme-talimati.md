@@ -49,7 +49,9 @@ Ardından **Variables** sekmesine geçin ve **New repository variable** ile şun
 |------|-------|
 | `SCHEDULED_SYNC` | `false` |
 
-> **Bu ayar önemli.** Bu ayar olmadan otomatik derleme, kopyanızı xDrip'in ana (orijinal) sürümüyle eşitlemeye çalışır. O zaman test ettiğiniz sensör desteği bozulabilir.
+> **Bu ayar önemli.** Fork'taki derleme dosyası, kopyanızı xDrip'in ana (orijinal) sürümüyle (JohanDegraeve) eşitlemeye ayarlıdır. Bu ayar olmadan otomatik derleme bu eşitlemeyi yapar. O zaman test ettiğiniz sensör desteği bozulabilir.
+>
+> **İstisna:** Deponuzu biz kurduysak, derleme dosyasında `UPSTREAM_REPO: zerloop/xDrip4iOS` yazar. Bu durumda `SCHEDULED_SYNC`'i **eklemeyin**. Eşitleme açık kalmalı ki güncellemelerimiz deponuza otomatik gelsin.
 
 ## 4. Actions'ı açın ve şifreleri doğrulayın
 
@@ -84,6 +86,9 @@ Ardından **Variables** sekmesine geçin ve **New repository variable** ile şun
 5. Her birinde **App Groups** satırındaki **Configure**'a basın ve **Loop App Group**'u seçin.
 6. Yalnızca **xdrip** kimliği için **Trio App Group**'u da seçin.
 7. Sırayla **Continue → Save → Confirm** deyin. Bunu 5 kimliğin hepsi için yapın.
+8. **Kontrol:** **xdrip** kimliğini tekrar açın. App Groups altında **iki grup** görünmeli: Loop App Group ve Trio App Group. Biri eksikse derleme 9. adımda şu hatayla durur: `Provisioning profile "match AppStore com.….xdripswift" doesn't match the entitlements file's value for the com.apple.security.application-groups entitlement`.
+
+> Aşağıdaki "8. Sertifikaları oluşturun" bölümünü yaptıktan **sonra** App Group'ları değiştirirseniz, derlemeden önce **3. Create Certificates**'ı yeniden çalıştırın. Apple eski izin profilini geçersiz sayar ve bu iş akışı yenisini üretir.
 
 ## 7. App Store Connect'te uygulamayı oluşturun
 
@@ -109,7 +114,11 @@ Actions'ta soldan **3. Create Certificates**'ı seçip **Run workflow**'a basın
 2. Derleme yaklaşık 20-30 dakika sürer.
 3. Bittikten sonra uygulama birkaç dakika içinde App Store Connect'te ve **TestFlight**'ta görünür. TestFlight'ta kendinizi Internal Testing grubuna ekleyin. Loop'ta nasıl yaptıysanız aynısı.
 
-GitHub zaman zaman "job was not acquired by Runner" hatasıyla derlemeyi başlatamayabilir. Bu GitHub'ın kapasite sorunudur. Bir saat sonra yeniden **Run workflow** deyin.
+Sık görülen hatalar:
+
+- **"job was not acquired by Runner"**: GitHub'ın kapasite sorunudur. Bir saat sonra yeniden **Run workflow** deyin.
+- **"application-groups entitlement" hatası**: 6. adımdaki 8. kontrolü yapın, eksik grubu ekleyin. Sonra **3. Create Certificates**'ı ve ardından **4. Build xDrip4iOS**'u yeniden çalıştırın.
+- **"Create alive branch" adımında "At least 40 characters are required"**: Deponuzdaki derleme dosyası eskidir. Fork'unuzda **Sync fork → Update branch** deyin ve derlemeyi yeniden başlatın. Biz kurduysak bize haber verin.
 
 ## 10. Telefonda geçiş
 

@@ -68,13 +68,18 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GH_PAT }}
       run: |
-        # Get ref for JohanDegraeve/xdripswift:develop
+        # Get ref for the upstream sync branch (UPSTREAM_REPO:UPSTREAM_BRANCH)
         SHA=$(curl -sS https://api.github.com/repos/${{ env.UPSTREAM_REPO }}/git/refs \
-          | jq '.[] | select(.ref == "refs/heads/develop" ) | .object.sha' \
-          | tr -d '"'
+          | jq -r '.[]? | select(.ref == "refs/heads/${{ env.UPSTREAM_BRANCH }}" ) | .object.sha'
         );
-        
-        # Create alive branch based on JohanDegraeve/xdripswift:develop
+
+        # Fall back to this repository's current commit when the upstream branch is not found
+        if [ -z "$SHA" ] || [ "$SHA" = "null" ]; then
+          echo "Upstream branch ${{ env.UPSTREAM_REPO }}:${{ env.UPSTREAM_BRANCH }} not found, using ${{ github.sha }}"
+          SHA="${{ github.sha }}"
+        fi
+
+        # Create alive branch
         gh api \
           --method POST \
           -H "Authorization: token $GITHUB_TOKEN" \
