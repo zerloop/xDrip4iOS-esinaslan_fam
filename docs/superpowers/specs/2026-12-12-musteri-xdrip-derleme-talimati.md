@@ -126,9 +126,10 @@ Sık görülen hatalar:
 2. TestFlight'tan **kendi derlediğiniz** xDrip'i yükleyin.
 3. Bu yeni bir uygulamadır, eski ayarlar ve geçmiş gelmez. Sensörü test talimatındaki gibi yeniden ekleyin: Cihazlar → **+** → CGM → sensörünüz. Resmi uygulama açık ve bağlı olmalı.
 4. **Doğrulama anahtarını ("Değerleri doğruladım — Loop ve paylaşımı aç") biz onay verene kadar açmayın.**
-5. xDrip'te **Loop paylaşımını açın**:
-   - Ayarlar → en alta inin → **Gelişmiş ayarları göster**'i açın.
-   - **Gelişmiş Ayarlar** bölümünde **"Share with OS-AID"** satırını **Loop** yapın.
+5. xDrip'te **Loop paylaşımını açın** (varsayılan olarak kapalıdır, açılmazsa Loop'a hiç veri gitmez):
+   - Ayarlar → **Paylaşım ve Servisler** → **Loop/Trio Paylaşımı (OS-AID)**'na girin. Eski sürümlerde bu satırın adı **"OS-AID Paylaşımı"**dır.
+   - **"Loop/Trio ile paylaş"** satırını **Loop/iAPS** yapın. Eski sürümlerde bu satır İngilizce **"Share with OS-AID"** olarak görünür. **Trio**'yu seçmeyin; Trio seçilirse veri Loop'a gitmez.
+   - Ayarı açtığınız anda veri gönderilmez; ilk veri **bir sonraki okumayla**, 5–10 dakika içinde gider.
 6. Loop'ta **Ayarlar → CGM**'de **xDrip4iOS** seçili olsun.
 
 Doğrulama anahtarı açıldıktan sonraki ilk okumada (birkaç dakika içinde) Loop'ta değer görünmelidir. Anahtar açılmadan önceki geçmiş değerler Loop'a gönderilmez; bu bilerek böyle yapıldı.
