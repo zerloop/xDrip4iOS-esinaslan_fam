@@ -57,6 +57,8 @@ Açık kalan uyarılar:
 
 **Doğrulama anahtarı:** iCan cihaz ekranında **"Değerleri doğruladım — Loop ve paylaşımı aç"** anahtarı vardır. **Biz (geliştirici ekip) karşılaştırmanın iyi olduğunu size bildirmeden bu anahtarı AÇMAYIN.** Açmak Loop'u ve paylaşımı devreye sokar. Anahtar ancak xDrip sensör bilgisini aldıktan sonra kullanılabilir hâle gelir; öncesinde altında **"Önce sensör verisi gelmeli"** yazar. Yeni bir sensör taktığınızda anahtar kendiliğinden kapanır; yine bizden onay beklemeden açmayın.
 
+**Loop'a veri gelmesi için:** Anahtar açıldıktan sonra xDrip'te Ayarlar → **Paylaşım ve Servisler** → **Loop/Trio Paylaşımı (OS-AID)** → **"Loop/Trio ile paylaş"** satırı **Loop/iAPS** olmalı (eski sürümlerde İngilizce **"Share with OS-AID"**). Bu ayar varsayılan olarak kapalıdır. İlk veri bir sonraki okumayla, 5–10 dakika içinde Loop'a gider. Anahtar açılmadan önceki değerler Loop'a geriye dönük gönderilmez. **Cihazı xDrip'ten silip yeniden eklerseniz anahtar da kapanır** ve Loop'a veri gitmez; bizden onay alıp yeniden açmanız gerekir. Ayrıca xDrip ile Loop aynı Apple geliştirici hesabıyla derlenmiş olmalıdır; farklı hesaplardan gelen uygulamalar birbirine veri aktaramaz.
+
 ## 6. Bizden istenenler
 
 **En az 24 saat boyunca, günde 3-4 kez:**
